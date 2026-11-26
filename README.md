@@ -1,33 +1,43 @@
 # Explorador inteligente del recaudo tributario en Colombia
 
-Proyecto de curso para explorar el recaudo por impuesto publicado por la DIAN y el recaudo anual registrado por dirección seccional. La primera fase normaliza las tablas; la regla mediana/MAD es la línea base de referencia para cambios mensuales inusuales. La comparación con otro método de detección queda para la siguiente fase.
+Prototipo académico que consulta estadísticas publicadas por la DIAN y señala valores mensuales que se apartan de su patrón histórico. El agente es local, reproducible y no requiere una API de pago.
 
-## Datos
+## Ejecutar
 
-- `data/raw/`: archivos DIAN originales recibidos del equipo, preservados sin cambios.
-- `data/processed/recaudo_anual_nacional.csv`: categorías nacionales, 1970 a septiembre de 2026.
-- `data/processed/recaudo_mensual_nacional.csv`: todas las categorías numéricas de la tabla mensual DIAN, enero de 2000 a septiembre de 2026. Renta total e IVA interno conservan esos nombres para la línea base.
-- `data/processed/recaudo_anual_seccional.csv`: categorías por dirección seccional, 2005 a septiembre de 2026.
-- `docs/diccionario_datos.md`: procedencia, definiciones, unidades y límites.
-- `docs/bitacora_ia.md`: registro inicial del uso de IA, pendiente de completar por el equipo.`r`n- `docs/Explorador_Recaudo_Tributario_hito2.pdf`: avance de una página para el hito 2.
-- `results/baseline_alerts.csv` y `results/baseline_summary.json`: primera ejecución de la línea base.
-- `results/ranking_seccionales_2025.csv`: comparación territorial para el último año completo.
-- `results/annual_comparison_2024_2025.csv`: Renta e IVA para años completos recientes.
-
-Los datos mensuales son nacionales; el desglose territorial es anual. La unidad territorial es la dirección seccional DIAN y no equivale necesariamente a la ciudad donde se originó el recaudo. Los valores están en millones de pesos corrientes. 2026 es parcial y preliminar; no se compara como año completo.
-
-## Reproducir
-
-Requiere Python 3.10 o superior. La preparación y la línea base usan solo la biblioteca estándar.
+Con Python 3.10 o superior y conexión a internet para instalar dependencias:
 
 ```powershell
-python src/prepare_data.py
-python src/baseline.py
+python -m pip install -r requirements.txt
+python src/run_all.py
+python src/agente.py
 ```
 
-La línea base usa solo Renta total e IVA interno; las demás categorías quedan disponibles para consultas y análisis posteriores. La regla compara cada mes con años anteriores del mismo mes calendario. Requiere seis años previos y marca una señal cuando la puntuación robusta absoluta es al menos 3,5. Las señales son exploratorias: no explican causas ni prueban evasión o irregularidad.
+El agente interpreta consultas mediante reglas y coincidencia de categorías (no es un chat generativo ni un modelo de lenguaje). Escribe `ayuda` dentro del agente para ver categorías, seccionales y ejemplos. Puedes preguntar, por ejemplo, `impuesto a la renta 2024 vs impuesto a la renta 2025`, `renta por mes 2024 vs 2025`, `IVA mayo 2024 vs mayo 2025`, `seccional Bogotá 2022 vs 2023`, `Bogotá vs Medellín 2025`, `dónde se recaudó más en 2025`, `impuesto al carbono 2025` o `alertas de renta 2025`. Para terminar el modo interactivo, escribe `salir`. También se puede pasar una pregunta como argumento: `python src/agente.py "renta 2025"`.
 
-## Fuentes
+## Funciones y métodos
 
-DIAN, Estadísticas de Recaudo: https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx. Fecha de corte que reportan los archivos: 23 de octubre de 2026.
+- Consulta de recaudo anual y mensual nacional, rankings anuales por dirección seccional y señales exploratorias.
+- Línea base interpretable: mediana y desviación absoluta mediana (MAD) de los años previos para el mismo mes calendario; mínimo seis años previos.
+- Comparación con Isolation Forest, entrenado en datos históricos y evaluado con casos sintéticos inyectados. Semilla aleatoria fija: 42.
+- Resultados reproducibles: `results/baseline_summary.json`, `results/evaluation_metrics.json` y `results/synthetic_error_audit.csv`.
 
+## Datos y límites
+
+Los CSV procesados conservan categorías de la DIAN en millones de pesos corrientes. Los datos mensuales son nacionales; el detalle territorial es anual por dirección seccional, no por ciudad de origen del pago. El año 2026 está incompleto y preliminar. No mezclar subtotales y componentes al sumar. Ver `docs/diccionario_datos.md`.
+
+La evaluación no tiene etiquetas oficiales de anomalías. Por eso, las métricas de clasificación corresponden exclusivamente a alteraciones sintéticas en el conjunto de prueba y no prueban que el sistema reconozca irregularidades tributarias reales. La herramienta no atribuye causas, fraude, evasión ni responsabilidad.
+
+## Contenido
+
+- `data/raw/`: fuentes originales preservadas.
+- `data/processed/`: archivos tabulares listos para consulta.
+- `src/`: preparación, línea base, agente y evaluación.
+- `notebooks/`: exploración reproducible del dataset.
+- `experiments/`: búsqueda de hiperparámetros y resultados de cinco corridas con semillas registradas.
+- `results/`: métricas y salidas de experimentos.
+- `docs/`: diccionario, informe del Hito 3 y bitácora de uso de IA.
+- `docs/guia_de_preguntas.md`: ejemplos de consultas, comparaciones y límites del agente.
+
+## Fuente
+
+DIAN, [Estadísticas de Recaudo](https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx). Corte de los archivos compartidos: 23 de octubre de 2026. Se recomienda verificar la publicación original al actualizar los datos.

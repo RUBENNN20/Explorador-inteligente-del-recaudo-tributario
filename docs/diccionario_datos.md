@@ -9,7 +9,7 @@ Los tres archivos originales están preservados sin cambios en `data/raw/` y fue
 | Archivo | Qué representa | Cobertura | Unidad |
 |---|---|---:|---|
 | `recaudo_anual_nacional.csv` | Valores por categoría tributaria publicados por la DIAN, en formato largo. Conserva subtotales y componentes por separado. | 1970 a septiembre de 2026 | Millones de pesos corrientes |
-| `recaudo_mensual_nacional.csv` | Renta total e IVA interno por mes para Colombia. | Enero de 2000 a septiembre de 2026 | Millones de pesos corrientes |
+| `recaudo_mensual_nacional.csv` | Todas las categorías y filas numéricas publicadas en la tabla mensual nacional, incluidos agregados, componentes y tributos como IVA externo. | Enero de 2000 a septiembre de 2026 | Millones de pesos corrientes |
 | `recaudo_anual_seccional.csv` | Valores anuales por dirección seccional y categoría de tributo. | 2005 a septiembre de 2026 | Millones de pesos corrientes |
 
 `2026` es preliminar y parcial a septiembre, por lo que no se compara como año completo en la línea base mensual ni en el ranking territorial. La publicación territorial informa que, para septiembre de 2026, está pendiente de reportar 3,97% del recaudo bruto observado.

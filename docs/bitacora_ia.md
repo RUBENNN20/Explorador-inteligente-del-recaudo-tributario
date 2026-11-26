@@ -1,0 +1,11 @@
+# Bitácora humano–IA
+
+| Fecha | Integrante | Herramienta | Para qué se usó | Qué se aceptó, modificó o descartó | Cómo se verificó |
+|---|---|---|---|---|---|
+| 16/11/2026 | Ruben | Chatgpt codex | Extraer todos los datos y pasarlos a un archivo .csv | Se conservaron las 30 categorías mensuales, las 27 anuales y las categorías seccionales; la línea base inicial se limitó a Renta total e IVA interno | Inventario por script y comparación de encabezados/filas; revisión de valores en CSV preparados. |
+| Día por confirmar, antes del Hito 2 | Andrea | Chatgpt codex | Diseñar una línea base para marcar meses fuera de patrón | Se aceptó la comparación con meses del mismo calendario mediante mediana/MAD y mínimo seis años previos | `src/baseline.py`, `results/baseline_summary.json` y revisión de alertas exportadas. |
+| 2026-11-23 | Ruben | Chatgpt codex | Implementar consultas, Isolation Forest, ajuste y evaluación repetida | Se añadió agente de consola; se ajustó umbral y una cuadrícula de hiperparámetros con validación; se rechazaron afirmaciones de detección de fraude real | Ejecución de `src/run_all.py`, prueba manual de consultas y lectura de `experiments/evaluation_metrics.json`. |
+
+## Reflexión del equipo — revisar y personalizar
+
+Durante la programación, el asistente produjo una primera versión del generador de anomalías que buscaba filas de prueba también dentro de la partición de validación. Como esa partición no tenía candidatos, el muestreo falló. Se detectó al ejecutar el script; se corrigió para muestrear dentro de cada partición, y después se añadieron semillas separadas para cinco repeticiones. También hubo que revisar consultas que podían confundir “IVA externo”, “renta cuotas” o “alertas de renta” con categorías anuales distintas; se ajustó el agente y se inspeccionaron respuestas con ejemplos concretos. Estas verificaciones muestran que compilar código o recibir una salida plausible no basta: el equipo debe contrastar cifras y filtros contra los CSV y la DIAN.

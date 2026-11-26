@@ -1,0 +1,298 @@
+{
+  "seed": 42,
+  "target": "Synthetic anomalies only; there are no official DIAN labels.",
+  "split": {
+    "train": "2006-2017",
+    "validation": "2018-2021",
+    "test": "2022-2025",
+    "train_rows": 288,
+    "validation_rows": 96,
+    "test_rows_per_run": 96
+  },
+  "protocol": {
+    "validation_injected_fraction": 0.15,
+    "test_injected_fraction": 0.15,
+    "multipliers": [
+      0.18,
+      0.28,
+      2.5,
+      4.0,
+      7.0
+    ],
+    "repetitions": 5,
+    "test_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "pooled_test_rows": 480,
+    "success_target_declared_for_final_sweep": {
+      "F1_at_least": 0.6,
+      "AUC_ROC_at_least": 0.75
+    }
+  },
+  "baseline": {
+    "method": "same month historical median/MAD, prior years only",
+    "validation_tuned_threshold_abs_z": 4.0,
+    "pooled_test": {
+      "precision": 0.2617,
+      "recall": 0.5571,
+      "f1": 0.3562,
+      "roc_auc": 0.5554,
+      "confusion_matrix": {
+        "tn": 300,
+        "fp": 110,
+        "fn": 31,
+        "tp": 39
+      }
+    }
+  },
+  "isolation_forest": {
+    "features": [
+      "log value",
+      "log absolute robust z",
+      "log ratio to historical median",
+      "log year-over-year ratio"
+    ],
+    "search_space": {
+      "n_estimators": [
+        100,
+        300,
+        500
+      ],
+      "max_samples": [
+        "auto",
+        0.75
+      ],
+      "max_features": [
+        0.75,
+        1.0
+      ]
+    },
+    "selected_parameters": {
+      "n_estimators": 100,
+      "max_samples": 0.75,
+      "max_features": 0.75,
+      "random_state": 42
+    },
+    "validation_score_cutoff": 0.5943576,
+    "validation_f1": 0.9655,
+    "pooled_test": {
+      "precision": 0.2887,
+      "recall": 0.9857,
+      "f1": 0.4466,
+      "roc_auc": 0.9597,
+      "confusion_matrix": {
+        "tn": 240,
+        "fp": 170,
+        "fn": 1,
+        "tp": 69
+      }
+    }
+  },
+  "per_repetition": [
+    {
+      "rep": 1,
+      "seed": 100,
+      "rows": 96,
+      "baseline": {
+        "precision": 0.2414,
+        "recall": 0.5,
+        "f1": 0.3256,
+        "roc_auc": 0.4991,
+        "confusion_matrix": {
+          "tn": 60,
+          "fp": 22,
+          "fn": 7,
+          "tp": 7
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.2917,
+        "recall": 1.0,
+        "f1": 0.4516,
+        "roc_auc": 0.9434,
+        "confusion_matrix": {
+          "tn": 48,
+          "fp": 34,
+          "fn": 0,
+          "tp": 14
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "seed": 101,
+      "rows": 96,
+      "baseline": {
+        "precision": 0.2667,
+        "recall": 0.5714,
+        "f1": 0.3636,
+        "roc_auc": 0.5706,
+        "confusion_matrix": {
+          "tn": 60,
+          "fp": 22,
+          "fn": 6,
+          "tp": 8
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.2917,
+        "recall": 1.0,
+        "f1": 0.4516,
+        "roc_auc": 0.9704,
+        "confusion_matrix": {
+          "tn": 48,
+          "fp": 34,
+          "fn": 0,
+          "tp": 14
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "seed": 102,
+      "rows": 96,
+      "baseline": {
+        "precision": 0.2903,
+        "recall": 0.6429,
+        "f1": 0.4,
+        "roc_auc": 0.6429,
+        "confusion_matrix": {
+          "tn": 60,
+          "fp": 22,
+          "fn": 5,
+          "tp": 9
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.28,
+        "recall": 1.0,
+        "f1": 0.4375,
+        "roc_auc": 0.9765,
+        "confusion_matrix": {
+          "tn": 46,
+          "fp": 36,
+          "fn": 0,
+          "tp": 14
+        }
+      }
+    },
+    {
+      "rep": 4,
+      "seed": 103,
+      "rows": 96,
+      "baseline": {
+        "precision": 0.1852,
+        "recall": 0.3571,
+        "f1": 0.2439,
+        "roc_auc": 0.3571,
+        "confusion_matrix": {
+          "tn": 60,
+          "fp": 22,
+          "fn": 9,
+          "tp": 5
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.2889,
+        "recall": 0.9286,
+        "f1": 0.4407,
+        "roc_auc": 0.9181,
+        "confusion_matrix": {
+          "tn": 50,
+          "fp": 32,
+          "fn": 1,
+          "tp": 13
+        }
+      }
+    },
+    {
+      "rep": 5,
+      "seed": 104,
+      "rows": 96,
+      "baseline": {
+        "precision": 0.3125,
+        "recall": 0.7143,
+        "f1": 0.4348,
+        "roc_auc": 0.7073,
+        "confusion_matrix": {
+          "tn": 60,
+          "fp": 22,
+          "fn": 4,
+          "tp": 10
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.2917,
+        "recall": 1.0,
+        "f1": 0.4516,
+        "roc_auc": 0.9895,
+        "confusion_matrix": {
+          "tn": 48,
+          "fp": 34,
+          "fn": 0,
+          "tp": 14
+        }
+      }
+    }
+  ],
+  "subgroup_by_tax": {
+    "IVA interno": {
+      "n_across_repetitions": 240,
+      "baseline": {
+        "precision": 0.7143,
+        "recall": 0.5556,
+        "f1": 0.625,
+        "roc_auc": 0.5556,
+        "confusion_matrix": {
+          "tn": 196,
+          "fp": 8,
+          "fn": 16,
+          "tp": 20
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.6545,
+        "recall": 1.0,
+        "f1": 0.7912,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tn": 185,
+          "fp": 19,
+          "fn": 0,
+          "tp": 36
+        }
+      }
+    },
+    "Renta total": {
+      "n_across_repetitions": 240,
+      "baseline": {
+        "precision": 0.157,
+        "recall": 0.5588,
+        "f1": 0.2452,
+        "roc_auc": 0.5523,
+        "confusion_matrix": {
+          "tn": 104,
+          "fp": 102,
+          "fn": 15,
+          "tp": 19
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.1793,
+        "recall": 0.9706,
+        "f1": 0.3028,
+        "roc_auc": 0.8909,
+        "confusion_matrix": {
+          "tn": 55,
+          "fp": 151,
+          "fn": 1,
+          "tp": 33
+        }
+      }
+    }
+  }
+}
